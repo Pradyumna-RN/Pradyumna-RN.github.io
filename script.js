@@ -1,9 +1,5 @@
 // Pradyumna R N — portfolio behaviour.
-// Progressive enhancement only: the page is complete without JavaScript.
-// 1) Live GitHub counts (static fallback values are already in the HTML)
-// 2) Project category filter
-// 3) Copy-email with feedback
-// 4) Scroll reveal (disabled under prefers-reduced-motion via CSS)
+// Progressive enhancement: the page works fully without JavaScript.
 
 (function () {
   "use strict";
@@ -12,7 +8,7 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 1) Live GitHub counts -------------------------------------------------
+  // Live GitHub counts (static fallbacks remain if the request fails)
   fetch("https://api.github.com/users/Pradyumna-RN", {
     headers: { Accept: "application/vnd.github+json" },
   })
@@ -27,10 +23,10 @@
       });
     })
     .catch(function () {
-      /* Keep the static fallbacks already rendered in the HTML. */
+      /* Keep the static fallbacks rendered in the HTML. */
     });
 
-  // 2) Project filter ------------------------------------------------------
+  // Project filter
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
   var noResults = document.getElementById("noResults");
@@ -56,14 +52,14 @@
     });
   });
 
-  // 3) Copy email ----------------------------------------------------------
+  // Copy email
   document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
     var state = btn.querySelector("[data-copy-state]");
     btn.addEventListener("click", function () {
       var email = btn.getAttribute("data-copy-email");
       function done(ok) {
         if (!state) return;
-        state.textContent = ok ? "Copied" : "Select & copy";
+        state.textContent = ok ? "Copied" : "Copy manually";
         window.setTimeout(function () { state.textContent = "Copy"; }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -73,20 +69,4 @@
       }
     });
   });
-
-  // 4) Scroll reveal ---------------------------------------------------------
-  var revealTargets = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    revealTargets.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealTargets.forEach(function (el) { el.classList.add("is-visible"); });
-  }
 })();
