@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-Commerce Assortment &amp; Basket Intelligence — Pradyumna R N</title>
+  <meta name="description" content="A dark store has limited shelf space and picker capacity. What should an operator stock, delist, and bundle?" />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Quick-Commerce Assortment &amp; Basket Intelligence — Pradyumna R N" />
+  <meta property="og:description" content="A dark store has limited shelf space and picker capacity. What should an operator stock, delist, and bundle?" />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Quick-Commerce Assortment</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Case study &middot; Data analytics &middot; DuckDB SQL</p>
+        <h1>Quick-Commerce Assortment &amp; Basket Intelligence</h1>
+        <p class="lede">A dark store has limited shelf space and picker capacity. What should an operator stock, delist, and bundle?</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Quick-Commerce-Assortment-Basket-Intelligence" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">3.21M orders &middot; 206k customers &middot; 32.4M order lines &middot; 49,677 products</p>
+      </header>
+        <dl class="hero-stats project-stats" aria-label="Project evidence">
+          <div class="stat">
+            <dt>Order lines</dt>
+            <dd>32.4M</dd>
+          </div>
+          <div class="stat">
+            <dt>SKUs making 80% of demand</dt>
+            <dd>9.1%</dd>
+          </div>
+          <div class="stat">
+            <dt>Produce basket penetration</dt>
+            <dd>74.9%</dd>
+          </div>
+          <div class="stat">
+            <dt>Top bundle lift (berries)</dt>
+            <dd>23.1&times;</dd>
+          </div>
+        </dl>
+
+      <div class="project-body">
+        <section>
+          <h2>Key findings</h2>
+<ul class="project-list">
+  <li><strong>Demand is extremely concentrated.</strong> 9.1% of products — 4,538 of 49,677 — generate 80% of order lines. The tail is not free: it costs shelf space and picker time.</li>
+  <li><strong>Loyalty makes baskets more repeat-heavy, not bigger.</strong> Basket size stays flat (10.08 to 10.15 items) while repeat share climbs from 34.7% to 79.2% by tenure. Partly mechanical, since tenure groups are different customers.</li>
+  <li><strong>Produce and dairy anchor the basket.</strong> Penetration is 74.9% and 67.7%, and dairy reorders at 67.0%. Pantry sees 34.8% penetration but only 34.7% reorder — it brings traffic, not loyalty.</li>
+  <li><strong>The best bundles are use-cases, not random pairs.</strong> Blueberries and strawberries pair at 23.1&times; lift, the sparkling-water family at 18.0&times;, jalapeño and cilantro at 9.6&times;.</li>
+  <li><strong>Low reorder is not automatically a delist signal.</strong> Aluminium foil reorders at 21.7%, ketchup at 32.1%, light brown sugar at 27.6% — a long replenishment cycle, pack size or price could explain any of them.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Recommendations, with the trade-off in each</h2>
+<ul class="project-list">
+  <li><strong>Protect the anchors.</strong> Guarantee produce and dairy availability first; a stockout there costs the whole basket.</li>
+  <li><strong>Rationalise the tail in waves.</strong> Test delisting in cohorts and watch the repeat rate of the customers affected.</li>
+  <li><strong>Test habit plays, not bigger baskets.</strong> Reorder shortcuts, reminders and subscriptions — measured against a control group.</li>
+  <li><strong>Launch use-case bundles:</strong> sparkling-water multipacks, berry packs, recipe kits. Price them and measure incremental baskets, not attachment.</li>
+  <li><strong>Audit low-reorder listings</strong> for replenishment cycle, pack size, price and quality before cutting them.</li>
+  <li><strong>Staff to the demand curve.</strong> Coded days 0 and 1 each carry about 17.3% of weekly orders, and the peak slot is day 1 at 10:00 with 52,999 orders — shift picker capacity, not headcount.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Method</h2>
+<p>Raw CSVs (~700 MB) load into a persistent DuckDB warehouse. A 32.4M-row <code>order_lines</code> table joins orders, products, aisles and departments, so each query runs in seconds.</p>
+<ul class="project-list">
+  <li><strong>Penetration:</strong> share of baskets with at least one line from a department.</li>
+  <li><strong>Reorder rate:</strong> share of lines that repeat a product the customer bought before.</li>
+  <li><strong>Pareto:</strong> running total of lines with a window function, products ranked by volume.</li>
+  <li><strong>Affinity:</strong> support and lift among the top 120 products, pairs seen in 1,000+ baskets.</li>
+  <li><strong>Lifecycle:</strong> buckets on each customer's order number — 1st, 2&ndash;3, 4&ndash;9, 10&ndash;20, 21+.</li>
+  <li><strong>Demand timing:</strong> orders by coded day (0&ndash;6) and hour.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>US grocery data, not Indian quick commerce.</strong> The structure transfers; the exact shares do not.</li>
+  <li><strong>No prices.</strong> Findings are in baskets and lines, not revenue — a real deployment must weight by margin.</li>
+  <li><strong>Prior split only:</strong> 3.21M orders of the dataset's prior/train/test split.</li>
+  <li><strong>Reorder rate is line-level</strong> and starts at 0% on a first order, which is why the tenure curve rises even if behaviour is stable.</li>
+  <li><strong>Tenure groups are different customers</strong>, so the flat basket-size line is not a same-customer comparison.</li>
+  <li><strong>Affinity is correlation</strong>, and only among the top 120 products.</li>
+  <li><strong>Day-of-week mapping is not asserted</strong> — the files do not document what day 0 means, though the peak shape holds either way.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Data and stack</h2>
+<p>Data: the public Instacart Online Grocery dataset, used as a proxy. Stack: DuckDB SQL (joins, window functions), Python for the pipeline, and a three-page Power BI project (PBIP) for the dashboard.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        
+        <a class="next" href="ai-tooling.html"><span>Next</span><strong>AI Tooling 2026</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

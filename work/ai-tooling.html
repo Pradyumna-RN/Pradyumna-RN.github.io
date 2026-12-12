@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tooling 2026 — Attention vs. Adoption — Pradyumna R N</title>
+  <meta name="description" content="If you were choosing an AI stack, or deciding where to spend DevRel budget, would you follow GitHub stars? No — across 24 AI developer tools, stars and installs are essentially uncorrelated." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="AI Tooling 2026 — Attention vs. Adoption — Pradyumna R N" />
+  <meta property="og:description" content="If you were choosing an AI stack, or deciding where to spend DevRel budget, would you follow GitHub stars? No — across 24 AI developer tools, stars and installs are essentially uncorrelated." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>AI Tooling 2026</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Case study &middot; Data pipeline &middot; GitHub, npm, PyPI</p>
+        <h1>AI Tooling 2026 — Attention vs. Adoption</h1>
+        <p class="lede">If you were choosing an AI stack, or deciding where to spend DevRel budget, would you follow GitHub stars? No — across 24 AI developer tools, stars and installs are essentially uncorrelated.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/AI-Tooling-2026-Attention-vs.-Adoption" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">24 tools &middot; 1.62M stars &middot; 1.26B monthly installs &middot; snapshot 8 Dec 2026</p>
+      </header>
+        <dl class="hero-stats project-stats" aria-label="Project evidence">
+          <div class="stat">
+            <dt>Tools analysed</dt>
+            <dd>24</dd>
+          </div>
+          <div class="stat">
+            <dt>GitHub stars</dt>
+            <dd>1.62M</dd>
+          </div>
+          <div class="stat">
+            <dt>Monthly installs</dt>
+            <dd>1.26B</dd>
+          </div>
+          <div class="stat">
+            <dt>Stars vs installs</dt>
+            <dd>&rho; = 0.06</dd>
+          </div>
+        </dl>
+
+      <div class="project-body">
+        <section>
+          <h2>Key findings</h2>
+<ul class="project-list">
+  <li><strong>Installs are extremely concentrated.</strong> The OpenAI SDK (~656M/month) and Vercel AI SDK (~194M/month) make up 68% of installs, ahead of LangChain (~176M/month). Downloads include CI and transitive installs, so part of that lead is dependency ubiquity rather than deliberate choice.</li>
+  <li><strong>Attention is a poor proxy for use.</strong> AutoGen has the biggest hype gap (+72): 62k stars, 454k installs, and no release in 12 months. OpenAI SDK (&minus;73) and pgvector (&minus;66) are the workhorses — heavily installed, rarely talked about.</li>
+  <li><strong>Stars are not market share.</strong> LangChain, LangGraph and Browser Use are the only agent frameworks in the Leaders quadrant. LlamaIndex has 53k stars but ~1.7M installs, roughly 100&times; fewer than LangChain.</li>
+</ul>
+<p>With n = 21 libraries in the correlation, this is absence of evidence of a relationship, not proof there is none.</p>
+        </section>
+        <section>
+          <h2>So what</h2>
+<ul class="project-list">
+  <li><strong>Choosing a stack:</strong> don't shortlist by stars. Check installs and release cadence first — that rules out high-attention, unmaintained options before they cost migration effort.</li>
+  <li><strong>DevRel and platform budget:</strong> high-gap tools (AutoGen +72, vLLM +60, CrewAI +58) are attention-rich and install-poor. Investigate before sponsoring: you may be buying visibility, not usage.</li>
+  <li><strong>For analysts:</strong> installs are an imperfect proxy too. Triangulate with issue activity, dependents and release cadence.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Method</h2>
+<p><code>collect.py</code> pulls GitHub REST (stars, issues excluding pull requests, releases paginated to a 12-month cutoff) plus npm and PyPI monthly downloads, with response caching. DuckDB and Python then score every tool:</p>
+<ul class="project-list">
+  <li><strong>Adoption:</strong> the monthly-installs percentile, 0&ndash;100 over the 21 libraries.</li>
+  <li><strong>Hype:</strong> 60% star velocity plus 40% absolute stars, ranked over the same libraries so the gap is like-for-like.</li>
+  <li><strong>Gap:</strong> hype minus adoption — a rank difference, so &minus;73 means near the top on installs and near the bottom on attention.</li>
+  <li><strong>Quadrants:</strong> split at median installs and median stars — Leaders, Workhorses, Hyped, Niche.</li>
+  <li><strong>Maintenance:</strong> releases in 12 months and days since last push, reported separately from adoption.</li>
+</ul>
+<p>Sensitivity: the top-five hype gaps and top-three workhorses are unchanged across hype weights from 40/60 to 70/30.</p>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Installs are not deliberate users.</strong> CI, mirrors and transitive installs inflate dependency hubs like the OpenAI SDK.</li>
+  <li><strong>Package installs undercount tools used outside npm/PyPI</strong> — Ollama, Docker-first platforms, and vector stores where the package is only the client.</li>
+  <li><strong>Stars are gameable</strong> and sensitive to launch timing.</li>
+  <li><strong>One snapshot (8 Dec 2026):</strong> this shows stock, not growth.</li>
+  <li><strong>The 24 tools are hand-picked</strong>, so the correlation and the 68% describe this set, not the AI tooling market.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Data and stack</h2>
+<p>Python &middot; SQL (DuckDB) &middot; Power BI (PBIP, DAX, custom theme) &middot; GitHub REST, npm and PyPI APIs. The Power BI model has its data embedded, so the project opens with no file paths to configure.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="quick-commerce.html"><span>Previous</span><strong>Quick-Commerce Assortment</strong></a>
+        <a class="next" href="f1.html"><span>Next</span><strong>Formula 1, 1950–2024</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

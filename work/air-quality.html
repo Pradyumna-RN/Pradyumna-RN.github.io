@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India City Air Quality Monitor — Pradyumna R N</title>
+  <meta name="description" content="Where should clean-air attention go, and at which hours, when the data changes every hour? An Excel workbook that refreshes itself from live air-quality and weather data." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="India City Air Quality Monitor — Pradyumna R N" />
+  <meta property="og:description" content="Where should clean-air attention go, and at which hours, when the data changes every hour? An Excel workbook that refreshes itself from live air-quality and weather data." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>India Air Quality Monitor</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Case study &middot; Excel &middot; Live API refresh</p>
+        <h1>India City Air Quality Monitor</h1>
+        <p class="lede">Where should clean-air attention go, and at which hours, when the data changes every hour? An Excel workbook that refreshes itself from live air-quality and weather data.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/excel-air-quality-monitor-india" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">5 cities &middot; 960 observed city-hours &middot; 7 days observed + 2 forecast &middot; CAMS / Open-Meteo</p>
+      </header>
+        <dl class="hero-stats project-stats" aria-label="Project evidence">
+          <div class="stat">
+            <dt>Cities tracked</dt>
+            <dd>5</dd>
+          </div>
+          <div class="stat">
+            <dt>Kolkata avg PM2.5</dt>
+            <dd>145.3</dd>
+          </div>
+          <div class="stat">
+            <dt>City-hours above AQI 150</dt>
+            <dd>44.3%</dd>
+          </div>
+          <div class="stat">
+            <dt>Pooled peak hour</dt>
+            <dd>22:00</dd>
+          </div>
+        </dl>
+
+      <div class="project-body">
+        <section>
+          <h2>Key findings</h2>
+<ul class="project-list">
+  <li><strong>Kolkata is the worst city by a wide margin, and Delhi is second.</strong> Kolkata averages 145.3 &micro;g/m&sup3; PM2.5 and spent 100% of its 192 observed hours above US AQI 150; Delhi averages 104.4 with 70.3% above. <em>So what:</em> advisories and monitoring effort belong in Kolkata and Delhi first — the five-city average of 71.7 hides both.</li>
+  <li><strong>Pollution peaks in the evening on average, but the peak hour is city-specific.</strong> Pooled, the dirtiest hour is 22:00 IST. Per city: Delhi 08:00, Kolkata 22:00, Mumbai 13:00, Bengaluru 07:00, Chennai 23:00. <em>So what:</em> a single national "rush-hour" advisory would be mistimed in every city.</li>
+  <li><strong>Weather links differ by city and are a screening signal only.</strong> For Delhi, PM2.5 correlates +0.64 with relative humidity, &minus;0.46 with wind speed and &minus;0.17 with temperature. Kolkata's strongest link is temperature (&minus;0.77), Bengaluru's is wind (&minus;0.60), and Mumbai's wind correlation is positive (+0.19). <em>So what:</em> low wind plus high humidity is a stagnation combination worth watching in Delhi — but this is one week of hourly, heavily autocorrelated, modelled data, and association, not proof of cause.</li>
+</ul>
+        </section>
+        <section>
+          <h2>The week, city by city</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>City</th><th>Avg PM2.5</th><th>Hours above AQI 150</th><th>Worst hour</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Kolkata</td><td>145.3</td><td>100.0%</td><td>22:00</td></tr>
+    <tr><td>Delhi</td><td>104.4</td><td>70.3%</td><td>08:00</td></tr>
+    <tr><td>Mumbai</td><td>50.4</td><td>51.0%</td><td>13:00</td></tr>
+    <tr><td>Chennai</td><td>35.3</td><td>0.0%</td><td>23:00</td></tr>
+    <tr><td>Bengaluru</td><td>23.2</td><td>0.0%</td><td>07:00</td></tr>
+  </tbody>
+</table>
+<p>Values in &micro;g/m&sup3;. Snapshot of 10 Dec 2026, 23:00 IST: 1,080 rows across five cities — 960 observed city-hours and 120 forecast.</p>
+        </section>
+        <section>
+          <h2>Method</h2>
+<p>A Python script calls the Open-Meteo Air Quality API (CAMS data) and the weather API, then writes both a live-formula workbook and a values-only snapshot. Ten API calls per build, no API key.</p>
+<ul class="project-list">
+  <li><strong>In-Excel refresh:</strong> every Power Query is pasted into Advanced Editor once, then <code>Data &gt; Refresh All</code> works natively in desktop Excel.</li>
+  <li><strong>One switch:</strong> the city selector on the Dashboard drives the PM2.5 series and recalculates the correlations, day/night and weekday blocks on the Analysis sheet.</li>
+  <li><strong>Conclusions travel with the dashboard:</strong> the findings panel sits beside the charts, with the weather line live and following the selector.</li>
+  <li><strong>Reconciliation:</strong> a separate script checks the CSV against the workbook and exits non-zero on a mismatch.</li>
+  <li><strong>History layer:</strong> a values-only CSV per build plus a refresh log, so gaps are visible rather than inferred.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Limits and data terms</h2>
+<ul class="project-list">
+  <li><strong>One week of hourly data</strong>, autocorrelated at about 0.97 at a one-hour lag, with a regime change on 7 Dec when Delhi's daily mean fell from about 160 to about 50 &micro;g/m&sup3;.</li>
+  <li><strong>Modelled air-quality data, not sensor readings.</strong> Treat it as a screening signal, not proof of cause.</li>
+  <li><strong>Correlations are per city and unstable</strong> — they describe this week, not the city's climate.</li>
+  <li><strong>Licensing is split:</strong> the code and workbook are MIT; the data stays under Open-Meteo's terms and CC-BY 4.0, with CAMS attributed. The free API is non-commercial.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Data and stack</h2>
+<p>Data: CAMS &mdash; Copernicus Atmosphere Monitoring Service, via the Open-Meteo Air Quality API, plus the Open-Meteo Weather API. Stack: Python (API to workbook), Power Query M, Excel tables, formulas and charts.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="olist.html"><span>Previous</span><strong>Olist Delivery Promise</strong></a>
+        <a class="next" href="sign-language.html"><span>Next</span><strong>Sign Language Recognition</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

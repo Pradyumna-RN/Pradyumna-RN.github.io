@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Vulnerability Scanner — Pradyumna R N</title>
+  <meta name="description" content="Can a scanner find SQL injection, XSS and IDOR before an attacker does? A Python scanner that crawls an application, fuzzes forms and parameters, and writes remediation-ready reports." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Web Vulnerability Scanner — Pradyumna R N" />
+  <meta property="og:description" content="Can a scanner find SQL injection, XSS and IDOR before an attacker does? A Python scanner that crawls an application, fuzzes forms and parameters, and writes remediation-ready reports." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Web Vulnerability Scanner</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Project &middot; Security &middot; Team GIGA_NINJAS</p>
+        <h1>Web Vulnerability Scanner</h1>
+        <p class="lede">Can a scanner find SQL injection, XSS and IDOR before an attacker does? A Python scanner that crawls an application, fuzzes forms and parameters, and writes remediation-ready reports.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/WebVulnerabilityScanner" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">Team project &middot; Global Academy of Technology &middot; Python</p>
+      </header>
+
+      <div class="project-body">
+        <section>
+          <h2>What it does</h2>
+<ul class="project-list">
+  <li><strong>Crawls</strong> a web application to map links, forms and parameters — the attack surface.</li>
+  <li><strong>Tests inputs</strong> with payload-based query manipulation for SQL injection and JavaScript injection for XSS.</li>
+  <li><strong>Probes IDOR</strong> through parameter tampering on object references.</li>
+  <li><strong>Fuzzes parameters</strong> to surface security misconfigurations alongside the named vulnerability classes.</li>
+  <li><strong>Reports</strong> findings as structured PDF and JSON, with risk analysis and remediation steps, in a form that can slot into a CI/CD pipeline.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Stack</h2>
+<p>Python &middot; requests &middot; BeautifulSoup &middot; Selenium &middot; sqlmap &middot; pdfkit for report generation.</p>
+        </section>
+        <section>
+          <h2>Team</h2>
+<p>Built with Team GIGA_NINJAS (HAL 69) at Global Academy of Technology: Yashwanth G B, Tejas Gowda S, Rohan R and Pradyumna R N. The brief was automated, real-time security scanning that produces usable remediation guidance rather than a raw alert list.</p>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Coverage depends on payloads.</strong> Detection is only as good as the tests shipped with the scanner.</li>
+  <li><strong>False positives are the classic scanner failure.</strong> The project's aim was minimal false positives, but any finding still needs human confirmation.</li>
+  <li><strong>Scope is links, forms and parameters.</strong> CSRF, open redirects and SSRF are listed as future work.</li>
+  <li><strong>Use only on applications you are authorised to test.</strong></li>
+</ul>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="sign-language.html"><span>Previous</span><strong>Sign Language Recognition</strong></a>
+        <a class="next" href="extract-tables.html"><span>Next</span><strong>Extract-Tables</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

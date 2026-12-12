@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olist Delivery Promise Optimization — Pradyumna R N</title>
+  <meta name="description" content="Late deliveries draw 1&amp;ndash;2 star reviews 62% of the time, against 9% on time — an odds ratio of 15.8 that survives route and seller fixed effects." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Olist Delivery Promise Optimization — Pradyumna R N" />
+  <meta property="og:description" content="Late deliveries draw 1&amp;ndash;2 star reviews 62% of the time, against 9% on time — an odds ratio of 15.8 that survives route and seller fixed effects." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Olist Delivery Promise</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Case study &middot; Data analytics &middot; Live Streamlit app</p>
+        <h1>Olist Delivery Promise Optimization</h1>
+        <p class="lede">Late deliveries draw 1&ndash;2 star reviews 62% of the time, against 9% on time — an odds ratio of 15.8 that survives route and seller fixed effects.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://delivery-promise-optimization-olist-e-commerce-epc3zbxvtpzumin.streamlit.app/" target="_blank" rel="noopener">Open the live app</a>
+          <a class="btn btn-secondary" href="https://github.com/Pradyumna-RN/olist-delivery-promise" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">99,441 orders &middot; 95,344 delivered &middot; 6.7% late &middot; 69 routes with 100+ orders</p>
+      </header>
+        <dl class="hero-stats project-stats" aria-label="Project evidence">
+          <div class="stat">
+            <dt>Delivered orders analysed</dt>
+            <dd>95,344</dd>
+          </div>
+          <div class="stat">
+            <dt>Orders arriving late</dt>
+            <dd>6.7%</dd>
+          </div>
+          <div class="stat">
+            <dt>1&ndash;2&#9733; rate when late</dt>
+            <dd>62%</dd>
+          </div>
+          <div class="stat">
+            <dt>Controlled odds ratio</dt>
+            <dd>15.8</dd>
+          </div>
+        </dl>
+
+      <div class="project-body">
+        <section>
+          <h2>Key findings</h2>
+<ul class="project-list">
+  <li><strong>Lateness is a cliff, not a gradient.</strong> The 1&ndash;2&#9733; rate is 9.1% when an order is early by 4+ days, 11.5% when on time, then 32.2% at 1&ndash;3 days late, 67.6% at 4&ndash;7, and 79.3% beyond a week.</li>
+  <li><strong>The effect survives controls.</strong> The controlled odds ratio is 15.8 [14.9, 16.7]; 15.6 with route fixed effects and 16.6 with seller fixed effects. Distance, price, freight, category and month do not explain it away.</li>
+  <li><strong>6.7% of orders produce 32.5% of all 1&ndash;2&#9733; reviews.</strong> A small operational failure, a large reputational one.</li>
+  <li><strong>The promise is padded overall but misallocated.</strong> Median promise is 24 days against a 10-day median delivery, yet 11 routes are under-promised at 11.6% late. The biggest is SP &rarr; RJ: 7,925 orders, 14.1% late.</li>
+  <li><strong>Cap the worst routes; don't pad everything.</strong> A 10% route-level late target changes 14 routes, adds 0.76 promised days and avoids about 41 low reviews per 10,000 orders. A 5% target costs 3.22 days for about 117.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Recommendations</h2>
+<ul class="project-list">
+  <li><strong>Fix SP &rarr; RJ first:</strong> audit carrier, hub and seller cut-off times — 51% of the 10%-cap gain comes from this one route.</li>
+  <li><strong>Set a 10% route-level late target</strong> and pad only the routes that miss it: 6.70% to 5.88% late for +0.76 days.</li>
+  <li><strong>Don't blanket-pad.</strong> The median promise already exceeds actual delivery by 14 days; shortening it is a conversion bet, so A/B test it.</li>
+  <li><strong>Measure conversion before changing any promise.</strong> Break-even is only about a 0.55% conversion loss per extra day.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Method</h2>
+<p>DuckDB SQL builds the order table, quality checks and route metrics from the public Olist dataset; the notebooks run EDA, dose-response, models, routes/policy and a repeat-purchase check, with outputs saved. The policy itself is deliberately a transparent rule — a per-route target quantile of actual delivery times — rather than a black-box forecast, because operations need to audit and adjust it.</p>
+<ul class="project-list">
+  <li><strong>Statistics:</strong> odds ratios and marginal effects with bootstrap intervals, plus route and seller fixed-effects robustness checks.</li>
+  <li><strong>Policy simulation:</strong> in-sample, with a 2017 &rarr; 2018 temporal holdout that hits the target in aggregate (10.10% for a 10% target) but misses on individual routes.</li>
+  <li><strong>Delivery:</strong> a Streamlit app with the policy simulator, loading a committed parquet file so the server needs no build step.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Observational, not causal.</strong> Product quality, seller communication and stockouts are unmeasured.</li>
+  <li><strong>Reviews, not retention.</strong> Only 3.0% of customers order twice, so this measures lost reviews, not lost customers.</li>
+  <li><strong>In-sample policy simulation.</strong> The holdout misses on individual routes — SP &rarr; CE ran 20.4% late against a 10% target — so promises need regular re-fitting.</li>
+  <li><strong>No conversion or margin data</strong>, so the break-even is a sensitivity check, not a value estimate.</li>
+  <li><strong>One Brazilian marketplace, 2017&ndash;2018.</strong> The method transfers; the coefficients and routes do not.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Data and stack</h2>
+<p>Data: the public Olist Brazilian E-Commerce dataset — 99,441 orders from 2016&ndash;2018, of which 95,344 were delivered. Stack: DuckDB SQL, Python (pandas, statsmodels), Jupyter, Streamlit.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="f1.html"><span>Previous</span><strong>Formula 1, 1950–2024</strong></a>
+        <a class="next" href="air-quality.html"><span>Next</span><strong>India Air Quality Monitor</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

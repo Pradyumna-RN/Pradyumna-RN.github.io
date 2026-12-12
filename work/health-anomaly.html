@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Anomaly Detection — Pradyumna R N</title>
+  <meta name="description" content="Which rows in a health log look wrong? An Isolation Forest over heart rate, blood pressure, respiration and blood oxygen — printing what it flags and plotting it for context." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Health Anomaly Detection — Pradyumna R N" />
+  <meta property="og:description" content="Which rows in a health log look wrong? An Isolation Forest over heart rate, blood pressure, respiration and blood oxygen — printing what it flags and plotting it for context." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Health Anomaly Detection</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Project &middot; Machine learning &middot; Anomaly detection</p>
+        <h1>Health Anomaly Detection</h1>
+        <p class="lede">Which rows in a health log look wrong? An Isolation Forest over heart rate, blood pressure, respiration and blood oxygen — printing what it flags and plotting it for context.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Health-anomaly" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">Python &middot; Isolation Forest &middot; scikit-learn</p>
+      </header>
+
+      <div class="project-body">
+        <section>
+          <h2>How it works</h2>
+<ul class="project-list">
+  <li><strong>Input:</strong> point the script at a health-log CSV — heart rate, systolic and diastolic blood pressure, respiration rate and blood oxygen percentage.</li>
+  <li><strong>Model:</strong> an Isolation Forest scores every row against the distribution of the file itself.</li>
+  <li><strong>Output:</strong> rows marked <code>ml_anomaly = True</code> are printed in a table.</li>
+  <li><strong>Context:</strong> a line plot shows the series so a flagged point can be read against its neighbours.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Unsupervised, so the flags are relative.</strong> An anomaly means "unlike the rest of this file", not "clinically abnormal".</li>
+  <li><strong>Small logs give unstable scores.</strong> With few rows, the forest has little distribution to learn from.</li>
+  <li><strong>Not a diagnostic tool.</strong> It is a screening aid for spotting suspect rows in a log.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Stack</h2>
+<p>Python &middot; pandas &middot; NumPy &middot; scikit-learn &middot; matplotlib.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="extract-tables.html"><span>Previous</span><strong>Extract-Tables</strong></a>
+        <a class="next" href="image-quality.html"><span>Next</span><strong>Image Quality Checker</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

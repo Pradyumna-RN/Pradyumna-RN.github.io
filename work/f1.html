@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula 1 Analysis, 1950&ndash;2024 — Pradyumna R N</title>
+  <meta name="description" content="Seven decades of drivers, constructors and circuits in one explorable model — built to answer what actually wins races." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Formula 1 Analysis, 1950&ndash;2024 — Pradyumna R N" />
+  <meta property="og:description" content="Seven decades of drivers, constructors and circuits in one explorable model — built to answer what actually wins races." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Formula 1, 1950–2024</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Case study &middot; BI &middot; Power BI</p>
+        <h1>Formula 1 Analysis, 1950&ndash;2024</h1>
+        <p class="lede">Seven decades of drivers, constructors and circuits in one explorable model — built to answer what actually wins races.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/F1-analysis-1950-to-2024" target="_blank" rel="noopener">View the repository</a>
+          <a class="btn btn-secondary" href="https://app.powerbi.com/links/htK6WPnxWH?ctid=7b887c76-d8d8-4448-9bf5-a51820345eb4&pbi_source=linkShare" target="_blank" rel="noopener">Open the live report</a></div>
+        <p class="project-meta">75 seasons &middot; 1,125 races &middot; 26,759 race entries &middot; Power BI project (.pbip)</p>
+      </header>
+        <dl class="hero-stats project-stats" aria-label="Project evidence">
+          <div class="stat">
+            <dt>Seasons covered</dt>
+            <dd>1950&ndash;2024</dd>
+          </div>
+          <div class="stat">
+            <dt>Races in the model</dt>
+            <dd>1,125</dd>
+          </div>
+          <div class="stat">
+            <dt>Race entries</dt>
+            <dd>26,759</dd>
+          </div>
+          <div class="stat">
+            <dt>Tables in the model</dt>
+            <dd>15</dd>
+          </div>
+        </dl>
+
+      <div class="project-body">
+        <section>
+          <h2>Questions the report answers</h2>
+<ul class="project-list">
+  <li>How have retirement rates changed over the decades?</li>
+  <li>Which drivers and constructors dominated their eras?</li>
+  <li>How much do scoring-system changes distort points comparisons across eras?</li>
+  <li>How much does starting position — especially pole — matter for winning?</li>
+  <li>How do teammate qualifying battles and pit-lane times compare?</li>
+</ul>
+        </section>
+        <section>
+          <h2>Key findings</h2>
+<ul class="project-list">
+  <li><strong>Retirements have fallen sharply since the 1980s.</strong> The retirement rate peaked at 54.6% in the 1980s (48.7% in the 1950s) and fell to 14.0% in the 2020s.</li>
+  <li><strong>Pole position is a big advantage.</strong> The pole sitter won 42.8% of races — 481 of 1,125 — and 63.6% in 2023 (14 of 22). Win rate drops steeply for lower grid slots.</li>
+  <li><strong>Most retirements are mechanical.</strong> Among starters who retired, engine failures lead at 2,026, then accidents at 1,062 and collisions at 854.</li>
+  <li><strong>Points trends are distorted by scoring changes.</strong> The sharp rise in driver points in the 2000s and after 2010 reflects new scoring rules, so cross-era comparisons should use wins or share of points.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Inside the report</h2>
+<h3>Page 1 — F1 over the years</h3>
+<p>A KPI overview, a driver-performance view with a dynamic driver profile, season trends, constructor and circuit breakdowns, and DNF/status analysis — all sliced by season, driver, nationality, constructor, race and circuit.</p>
+<h3>Page 2 — What wins races?</h3>
+<p>Grid win rate, pole-to-win by circuit (circuits with at least 10 pole races), retirement rate by decade, teammate head-to-head, and median pit-lane time.</p>
+<p>Two reading notes travel with the report: the teammate table needs one team and season selected, otherwise it shows career totals; pit-lane medians mix seasons and circuits, so teams are not directly comparable.</p>
+        </section>
+        <section>
+          <h2>Method and data</h2>
+<p>Fifteen source tables — races, results, drivers, constructors, standings, lap times, pit stops, qualifying, circuits, seasons, status, sprint results and more — live in the dataset folder. All queries read through a single <code>DataFolder</code> parameter, so the report refreshes from any copy of the repo.</p>
+<p>Built in Power BI Desktop's PBIP project format: Power Query (M) for the load, DAX for 15 measures, and a TMDL semantic model committed as text rather than a binary file.</p>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Historical coverage is uneven.</strong> Early seasons have fewer recorded data points — lap times and pit stops only exist for the modern era.</li>
+  <li><strong>Pit-lane medians pool different circuits and eras</strong>, so they compare a team's season, not a team's pit crew.</li>
+  <li><strong>Points are not comparable across rule changes</strong>; the report says so where the trend appears.</li>
+</ul>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="ai-tooling.html"><span>Previous</span><strong>AI Tooling 2026</strong></a>
+        <a class="next" href="olist.html"><span>Next</span><strong>Olist Delivery Promise</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

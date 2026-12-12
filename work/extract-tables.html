@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extract-Tables — Pradyumna R N</title>
+  <meta name="description" content="How do you get tables out of scanned PDFs without retyping them? A two-step pipeline: OCR turns scans into searchable documents, then Camelot pulls tables and metadata into JSON." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Extract-Tables — Pradyumna R N" />
+  <meta property="og:description" content="How do you get tables out of scanned PDFs without retyping them? A two-step pipeline: OCR turns scans into searchable documents, then Camelot pulls tables and metadata into JSON." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Extract-Tables</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Project &middot; Document intelligence</p>
+        <h1>Extract-Tables</h1>
+        <p class="lede">How do you get tables out of scanned PDFs without retyping them? A two-step pipeline: OCR turns scans into searchable documents, then Camelot pulls tables and metadata into JSON.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Extract-Tables" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">Python &middot; PDF.co OCR &middot; Camelot &middot; JSON output</p>
+      </header>
+
+      <div class="project-body">
+        <section>
+          <h2>The pipeline</h2>
+<ul class="project-list">
+  <li><strong>Pick the files:</strong> every PDF in the input folder is listed; choose one, a range, or several.</li>
+  <li><strong>Detect the type:</strong> digital PDFs skip straight ahead; scanned ones go to PDF.co for OCR and come back as a searchable copy.</li>
+  <li><strong>Choose pages:</strong> page ranges are entered per document rather than assuming the whole file.</li>
+  <li><strong>Extract:</strong> Camelot reads the tables from the searchable PDF.</li>
+  <li><strong>Write JSON:</strong> each document produces a file with table headers and rows plus PDF metadata — title, author, producer.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Setup notes</h2>
+<p>Requires a PDF.co API key in <code>config.py</code>, Ghostscript for Camelot, and an internet connection for OCR. For complex tables Camelot's parsing mode can be switched between stream and lattice.</p>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Third-party OCR is a dependency</strong> — the pipeline needs the API and a network connection for scanned files.</li>
+  <li><strong>Table quality follows scan quality.</strong> Skewed, low-resolution or borderless tables need per-document tuning.</li>
+  <li><strong>Output is per-document JSON</strong>, not a queryable store; loading it somewhere is the next step.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Stack</h2>
+<p>Python &middot; requests &middot; Camelot &middot; PyMuPDF &middot; PDF.co API &middot; Ghostscript.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="web-scanner.html"><span>Previous</span><strong>Web Vulnerability Scanner</strong></a>
+        <a class="next" href="health-anomaly.html"><span>Next</span><strong>Health Anomaly Detection</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Language Recognition — Pradyumna R N</title>
+  <meta name="description" content="Can a webcam turn hand signs into text, in real time? A detector built with Python, OpenCV and MediaPipe — from dataset capture to a browser front end." />
+  <meta name="author" content="Pradyumna R N" />
+  <meta property="og:title" content="Sign Language Recognition — Pradyumna R N" />
+  <meta property="og:description" content="Can a webcam turn hand signs into text, in real time? A detector built with Python, OpenCV and MediaPipe — from dataset capture to a browser front end." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Pradyumna R N — home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/191264156?v=4" width="32" height="32" alt="" />
+        <span class="brand-name">Pradyumna R N</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#certifications">Certifications</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="project-page">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#work">All work</a><span aria-hidden="true">/</span><span>Sign Language Recognition</span></p>
+
+      <header class="project-hero">
+        <p class="eyebrow">Project &middot; Machine learning &middot; Computer vision</p>
+        <h1>Sign Language Recognition</h1>
+        <p class="lede">Can a webcam turn hand signs into text, in real time? A detector built with Python, OpenCV and MediaPipe — from dataset capture to a browser front end.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/SignLanguageRecongnition" target="_blank" rel="noopener">View the repository</a></div>
+        <p class="project-meta">Python &middot; OpenCV &middot; MediaPipe &middot; real-time inference</p>
+      </header>
+
+      <div class="project-body">
+        <section>
+          <h2>How it works</h2>
+<ul class="project-list">
+  <li><strong>Capture:</strong> <code>collect_imgs.py</code> records hand images from the webcam, keeping the same distance for every batch.</li>
+  <li><strong>Dataset:</strong> <code>create_dataset.py</code> turns the images into a structured dataset.</li>
+  <li><strong>Train:</strong> <code>train_classifier.py</code> fits the classifier on that dataset.</li>
+  <li><strong>Infer:</strong> <code>inference_classifier.py</code> runs live detection from the camera feed.</li>
+  <li><strong>Serve:</strong> <code>server.py</code> plus the front end makes the detector usable from a browser page instead of a script.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Research add-ons</h2>
+<p><code>speech.py</code> adds spoken output, <code>explain.py</code> covers explainability, and <code>generate_metrics.py</code> produces the reported figures. These were built for the accompanying research write-up and can be run independently of the live detector.</p>
+        </section>
+        <section>
+          <h2>Limits</h2>
+<ul class="project-list">
+  <li><strong>Fixed capture distance matters.</strong> The dataset is collected at a consistent distance, so accuracy drops when the hand moves much closer or further away.</li>
+  <li><strong>It recognises signs, not sign-language grammar.</strong> The output is per-gesture text, not a sentence-level translation.</li>
+  <li><strong>Prototype, not a product.</strong> Lighting, background and hand shape all affect the classifier, and the thresholds were tuned on the collected data.</li>
+</ul>
+        </section>
+        <section>
+          <h2>Stack</h2>
+<p>Python &middot; OpenCV &middot; MediaPipe &middot; scikit-learn classifier &middot; a small web front end for live detection.</p>
+        </section>
+      </div>
+      <nav class="project-nav" aria-label="More projects">
+        <a class="prev" href="air-quality.html"><span>Previous</span><strong>India Air Quality Monitor</strong></a>
+        <a class="next" href="web-scanner.html"><span>Next</span><strong>Web Vulnerability Scanner</strong></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Pradyumna R N</p>
+      <p class="footer-note">Bengaluru, Karnataka. Built as a static site.</p>
+    </div>
+  </footer>
+</body>
+</html>
