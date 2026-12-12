@@ -1182,3 +1182,114 @@ body * {
     }
   }
 }
+/* ---------- Project figures ---------- */
+.project-figures {
+  display: grid;
+  gap: 36px;
+}
+
+.project-figure {
+  margin: 0;
+}
+
+/* Screenshots break out of the reading column on wide screens so the
+   labels inside a dashboard stay as large as possible. */
+.project-figure--wide {
+  width: min(1000px, calc(100vw - 48px));
+  margin-left: calc((100% - min(1000px, calc(100vw - 48px))) / 2);
+}
+
+.project-lead {
+  margin-bottom: 56px;
+}
+
+.figure-frame {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.figure-frame:hover {
+  border-color: var(--line-strong);
+}
+
+.figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-figure figcaption {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-tertiary);
+}
+
+.project-figure figcaption a {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.project-figure figcaption a:hover {
+  text-decoration: underline;
+}
+
+/* Diagram of the actual pipeline, used where no screenshot exists. */
+.project-flow {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  padding: 26px 26px 22px;
+}
+
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  column-gap: 22px;
+  row-gap: 24px;
+  margin-bottom: 2px;
+}
+
+.flow li {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding-top: 14px;
+  border-top: 2px solid var(--line-strong);
+}
+
+.flow-step {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.flow-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.flow-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.project-flow figcaption {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  .project-flow { padding: 20px 18px 16px; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}

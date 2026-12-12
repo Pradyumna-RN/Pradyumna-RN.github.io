@@ -9,6 +9,7 @@
   <meta property="og:title" content="Extract-Tables — Pradyumna R N" />
   <meta property="og:description" content="How do you get tables out of scanned PDFs without retyping them? A two-step pipeline: OCR turns scans into searchable documents, then Camelot pulls tables and metadata into JSON." />
   <meta property="og:type" content="article" />
+
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
@@ -44,7 +45,16 @@
         <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Extract-Tables" target="_blank" rel="noopener">View the repository</a></div>
         <p class="project-meta">Python &middot; PDF.co OCR &middot; Camelot &middot; JSON output</p>
       </header>
-
+<figure class="project-figure project-flow project-figure--wide project-lead">
+    <ol class="flow">
+      <li><span class="flow-step">01</span><span class="flow-name">List PDFs</span><span class="flow-note">choose one, a range or several</span></li>
+      <li><span class="flow-step">02</span><span class="flow-name">Detect</span><span class="flow-note">digital or scanned</span></li>
+      <li><span class="flow-step">03</span><span class="flow-name">OCR</span><span class="flow-note">PDF.co makes it searchable</span></li>
+      <li><span class="flow-step">04</span><span class="flow-name">Extract</span><span class="flow-note">Camelot reads the tables</span></li>
+      <li><span class="flow-step">05</span><span class="flow-name">Write JSON</span><span class="flow-note">headers, rows, metadata</span></li>
+    </ol>
+    <figcaption>Five steps from a folder of PDFs to structured tables. Only scanned files take the OCR detour, and each document is written separately.</figcaption>
+</figure>
       <div class="project-body">
         <section>
           <h2>The pipeline</h2>

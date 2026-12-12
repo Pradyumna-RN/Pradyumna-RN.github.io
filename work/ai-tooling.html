@@ -9,6 +9,7 @@
   <meta property="og:title" content="AI Tooling 2026 — Attention vs. Adoption — Pradyumna R N" />
   <meta property="og:description" content="If you were choosing an AI stack, or deciding where to spend DevRel budget, would you follow GitHub stars? No — across 24 AI developer tools, stars and installs are essentially uncorrelated." />
   <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://pradyumna-rn.github.io/work/img/ai-dashboard-1.webp" />
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
@@ -62,7 +63,12 @@
             <dd>&rho; = 0.06</dd>
           </div>
         </dl>
-
+<figure class="project-figure project-figure--wide project-lead">
+  <a class="figure-frame" href="img/ai-dashboard-1.webp" target="_blank" rel="noopener" aria-label="Open full-size image">
+    <img src="img/ai-dashboard-1.webp" alt="Power BI dashboard page 1: the attention versus adoption rank gap, monthly installs by category, and a scatter of installs against stars" width="1800" height="1270" decoding="async" />
+  </a>
+  <figcaption>Page 1 &mdash; the gap. Attention and adoption diverge at the top of the list, and two SDKs carry two-thirds of all installs. <a href="img/ai-dashboard-1.webp" target="_blank" rel="noopener">Full size</a></figcaption>
+</figure>
       <div class="project-body">
         <section>
           <h2>Key findings</h2>
@@ -72,6 +78,23 @@
   <li><strong>Stars are not market share.</strong> LangChain, LangGraph and Browser Use are the only agent frameworks in the Leaders quadrant. LlamaIndex has 53k stars but ~1.7M installs, roughly 100&times; fewer than LangChain.</li>
 </ul>
 <p>With n = 21 libraries in the correlation, this is absence of evidence of a relationship, not proof there is none.</p>
+        </section>
+        <section>
+          <h2>The charts behind the claim</h2>
+          <div class="project-figures">
+<figure class="project-figure project-figure--wide">
+  <a class="figure-frame" href="img/ai-scatter.png" target="_blank" rel="noopener" aria-label="Open full-size image">
+    <img src="img/ai-scatter.png" alt="Scatter plot of GitHub stars against monthly installs for 21 libraries on log scales" width="1200" height="900" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>The same relationship without the dashboard around it: stars against monthly installs, log scales. There is no line to fit. <a href="img/ai-scatter.png" target="_blank" rel="noopener">Full size</a></figcaption>
+</figure>
+<figure class="project-figure project-figure--wide">
+  <a class="figure-frame" href="img/ai-dashboard-2.webp" target="_blank" rel="noopener" aria-label="Open full-size image">
+    <img src="img/ai-dashboard-2.webp" alt="Power BI dashboard page 2: adoption against hype score, open issues per thousand stars, and the full table of 24 tools" width="1800" height="1269" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Page 2 &mdash; maintenance and the full table. AutoGen is the one tool with no release in 12 months; release counts are reported separately from adoption. <a href="img/ai-dashboard-2.webp" target="_blank" rel="noopener">Full size</a></figcaption>
+</figure>
+          </div>
         </section>
         <section>
           <h2>So what</h2>

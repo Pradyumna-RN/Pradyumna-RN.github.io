@@ -9,6 +9,7 @@
   <meta property="og:title" content="Health Anomaly Detection — Pradyumna R N" />
   <meta property="og:description" content="Which rows in a health log look wrong? An Isolation Forest over heart rate, blood pressure, respiration and blood oxygen — printing what it flags and plotting it for context." />
   <meta property="og:type" content="article" />
+
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
@@ -44,7 +45,15 @@
         <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Health-anomaly" target="_blank" rel="noopener">View the repository</a></div>
         <p class="project-meta">Python &middot; Isolation Forest &middot; scikit-learn</p>
       </header>
-
+<figure class="project-figure project-flow project-figure--wide project-lead">
+    <ol class="flow">
+      <li><span class="flow-step">01</span><span class="flow-name">Load CSV</span><span class="flow-note">heart rate, blood pressure, respiration, SpO&#8322;</span></li>
+      <li><span class="flow-step">02</span><span class="flow-name">Score</span><span class="flow-note">Isolation Forest over every row</span></li>
+      <li><span class="flow-step">03</span><span class="flow-name">Flag</span><span class="flow-note">ml_anomaly = True</span></li>
+      <li><span class="flow-step">04</span><span class="flow-name">Plot</span><span class="flow-note">the series, for context</span></li>
+    </ol>
+    <figcaption>The whole model is one pass: score every row against the distribution of the file, print the outliers, then read them in context. A flag means unlike the rest of the log, not clinically abnormal.</figcaption>
+</figure>
       <div class="project-body">
         <section>
           <h2>How it works</h2>

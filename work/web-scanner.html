@@ -9,6 +9,7 @@
   <meta property="og:title" content="Web Vulnerability Scanner — Pradyumna R N" />
   <meta property="og:description" content="Can a scanner find SQL injection, XSS and IDOR before an attacker does? A Python scanner that crawls an application, fuzzes forms and parameters, and writes remediation-ready reports." />
   <meta property="og:type" content="article" />
+
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
@@ -44,7 +45,15 @@
         <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/WebVulnerabilityScanner" target="_blank" rel="noopener">View the repository</a></div>
         <p class="project-meta">Team project &middot; Global Academy of Technology &middot; Python</p>
       </header>
-
+<figure class="project-figure project-flow project-figure--wide project-lead">
+    <ol class="flow">
+      <li><span class="flow-step">01</span><span class="flow-name">Crawl</span><span class="flow-note">links, forms and parameters</span></li>
+      <li><span class="flow-step">02</span><span class="flow-name">Probe</span><span class="flow-note">SQL injection and XSS payloads</span></li>
+      <li><span class="flow-step">03</span><span class="flow-name">Tamper</span><span class="flow-note">IDOR and misconfiguration checks</span></li>
+      <li><span class="flow-step">04</span><span class="flow-name">Report</span><span class="flow-note">PDF and JSON with remediation</span></li>
+    </ol>
+    <figcaption>How a scan runs: the crawler maps the attack surface, the payload tests probe each input, and findings are written with risk and remediation. Use only on applications you are authorised to test.</figcaption>
+</figure>
       <div class="project-body">
         <section>
           <h2>What it does</h2>

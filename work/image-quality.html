@@ -9,6 +9,7 @@
   <meta property="og:title" content="Image Quality Checker — Pradyumna R N" />
   <meta property="og:description" content="Is this photo sharp, or is it blurred? Variance of the Laplacian as a sharpness score — more edge detail means a higher variance — classifying each image as Sharp, Moderate or Blurry." />
   <meta property="og:type" content="article" />
+
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/191264156?v=4" />
@@ -44,7 +45,15 @@
         <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Pradyumna-RN/Image-quality-checker" target="_blank" rel="noopener">View the repository</a></div>
         <p class="project-meta">Python &middot; OpenCV &middot; Laplacian variance</p>
       </header>
-
+<figure class="project-figure project-flow project-figure--wide project-lead">
+    <ol class="flow">
+      <li><span class="flow-step">01</span><span class="flow-name">Read</span><span class="flow-note">every image in the folder</span></li>
+      <li><span class="flow-step">02</span><span class="flow-name">Grayscale</span><span class="flow-note">drop the colour</span></li>
+      <li><span class="flow-step">03</span><span class="flow-name">Laplacian</span><span class="flow-note">variance of the edge response</span></li>
+      <li><span class="flow-step">04</span><span class="flow-name">Classify</span><span class="flow-note">Sharp, Moderate or Blurry</span></li>
+    </ol>
+    <figcaption>A reference-free check: more edge detail means a higher Laplacian variance, which is sorted into three bands. The thresholds are fixed, so the score ranks a batch better than it judges a single photo.</figcaption>
+</figure>
       <div class="project-body">
         <section>
           <h2>How it works</h2>
