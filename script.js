@@ -31,12 +31,35 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
   var noResults = document.getElementById("noResults");
 
+  // Filtering swaps cards instantly; a short stagger makes the change legible
+  // without moving anything. Skipped when the user asks for reduced motion.
+  var easeOut =
+    getComputedStyle(document.documentElement).getPropertyValue("--ease-out").trim() ||
+    "cubic-bezier(0.23, 1, 0.32, 1)";
+
+  function fadeIn(els) {
+    if (!els.length || !Element.prototype.animate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    els.forEach(function (el, i) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 140,
+        delay: i * 25,
+        easing: easeOut,
+        fill: "backwards",
+      });
+    });
+  }
+
   function applyFilter(filter) {
     var visible = 0;
+    var shown = [];
     cards.forEach(function (card) {
       var show = filter === "all" || card.getAttribute("data-category") === filter;
       card.hidden = !show;
-      if (show) visible += 1;
+      if (show) {
+        visible += 1;
+        shown.push(card);
+      }
     });
     if (noResults) noResults.hidden = visible !== 0;
     buttons.forEach(function (btn) {
@@ -44,6 +67,7 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    fadeIn(shown);
   }
 
   buttons.forEach(function (btn) {

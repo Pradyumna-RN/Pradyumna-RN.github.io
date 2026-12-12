@@ -36,6 +36,9 @@
   --accent-border-hover: rgba(0, 113, 227, 0.55);
   --accent-tint: rgba(0, 113, 227, 0.06);
 
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* Layout */
   --max: 1120px;
   --radius: 20px;
@@ -232,7 +235,7 @@ ul, ol { padding: 0; list-style: none; }
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 100ms ease-out;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .btn:active { transform: scale(0.97); }
@@ -383,7 +386,7 @@ h1 {
   background: var(--bg);
   border: 1px solid transparent;
   text-align: left;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 100ms ease-out;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .copy-email:hover {
@@ -647,7 +650,7 @@ h2 {
   color: var(--text-secondary);
   background: transparent;
   border: 1px solid var(--line-strong);
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 100ms ease-out;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
 }
 
 .filter-btn:hover { color: var(--text); }
@@ -1131,5 +1134,51 @@ h2 {
     background: var(--bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+}
+/* ---------- Motion ----------
+   Only interaction feedback and theme bridging animate. Reading content
+   (headings, findings, evidence) stays still, and scroll is never hijacked. */
+
+/* A scheme change cross-fades surfaces and text instead of flashing.
+   150ms is short enough to keep hover feedback immediate. */
+html,
+body,
+body * {
+  transition-property: background-color, border-color, color, fill;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Project cards lift only when their link is hovered, so the card never
+   promises a click it cannot deliver. Touch devices skip the motion. */
+@media (hover: hover) and (pointer: fine) {
+  .project-card {
+    transition: transform 180ms var(--ease-out),
+                box-shadow 180ms var(--ease-out),
+                border-color 180ms var(--ease-out),
+                background-color 180ms var(--ease-out);
+  }
+
+  .project-card:has(h3 a:hover) {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+  }
+
+  .text-link span {
+    display: inline-block;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .text-link:hover span { transform: translateX(3px); }
+}
+
+@media (prefers-color-scheme: dark) {
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:has(h3 a:hover) {
+      background: var(--bg-chip);
+      box-shadow: none;
+    }
   }
 }
