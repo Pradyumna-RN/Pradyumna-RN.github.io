@@ -52,13 +52,15 @@
 
   function applyFilter(filter) {
     var visible = 0;
-    var shown = [];
+    var entering = [];
     cards.forEach(function (card) {
       var show = filter === "all" || card.getAttribute("data-category") === filter;
+      var wasHidden = card.hidden;
       card.hidden = !show;
       if (show) {
         visible += 1;
-        shown.push(card);
+        // Only cards that were off-screen fade in; ones already showing stay put.
+        if (wasHidden) entering.push(card);
       }
     });
     if (noResults) noResults.hidden = visible !== 0;
@@ -67,7 +69,7 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    fadeIn(shown);
+    fadeIn(entering);
   }
 
   buttons.forEach(function (btn) {
